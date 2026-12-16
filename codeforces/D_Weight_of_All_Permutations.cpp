@@ -1,5 +1,6 @@
 #include <bits/stdc++.h>
 #define int long long
+#define d %998244353
 using namespace std;
 
 signed main() {
@@ -16,10 +17,10 @@ signed main() {
             int x;
             cin >> x;
             m[x]++;
-            f=f*(1+i)%998244353;
+            if(i>0) f=(f*(i))d;
         }
-        for(auto& i:m) a=(a+i.second*(i.second-1))%998244353;
-        a=(f+((n*(n-1)%998244353-a+998244353)%998244353)*f)%998244353;
+        for(auto& i:m) a=((a)d+((i.second)d)*(i.second-1)d)d;
+        a=(((f*n)d)+(((f)d)*(((n)d)*((n-1)d)-(a)d)d)d)d;
         cout << a << "\n";
     }
     return 0;
