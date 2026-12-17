@@ -9,15 +9,21 @@ signed main() {
     int t;
     cin >> t;
     while(t--){
-        int n,x,m=0,s=0,e=0;
+        int n,x,b,m1=0,m2=0,s1=0,s2=0;
         cin >> n >> x;
-        for(int i=0;i<n;i++){
-            int b;
+        cin >> b;
+        m1=x;
+        s1=2*x;
+        m2=b;
+        s2=b;
+        cout << max(s1,s2+m2) << " ";
+        for(int i=1;i<n;i++){
             cin >> b;
-            m=max(b,m);
-            e=max(0LL,b-x);
-            s+=m;
-            cout << s+max(max(m,x),x+e) << " ";
+            m1=max(b,m1);
+            s1+=m1;
+            m2=max(b,m2);
+            s2+=m2;
+            cout << max(s1,s2+m2) << " ";
         }
         cout << "\n";
     }
