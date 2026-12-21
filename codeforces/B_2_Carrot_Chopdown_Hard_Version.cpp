@@ -1,62 +1,40 @@
 #include <bits/stdc++.h>
+#define int long long
 using namespace std;
 
-vector<int> solve(vector<int> car,int m){
-    int n=car.size();
-    vector<int> a(m+1,0);
-    for(int i:car){
-        a[i]++;
-    }
-    vector<int> s(m+2,0);
-    for(int j=m;j>0;j--){
-        s[j]=s[j+1]+a[j];
-    }
-    int ans=n;
-    vector<int> at=car;
-    for(int i=1;i<=m;i++){
-        int d=s[i];
-        if((i*2)<=m){
-            d+=a[2*i];
-        }
-        if(d>ans){
-            ans=d;
-            vector<int> tem;
-            for(int j=i+1;j<=m;j++){
-                for(int k=0;k<a[j];k++){
-                    tem.push_back(i);
-                    tem.push_back(j-i);
-                }
-            }
-            for(int j=1;j<=i;j++){
-                for(int k=0;k<a[j];k++){
-                    tem.push_back(j);
-                }
-            }
-            at=tem;
-        }
-    }
-    cout << ans << " ";
-    return at;
-}
-
-int main() {
+signed main() {
     ios::sync_with_stdio(false);
     cin.tie(NULL);
     cout.tie(NULL);
     int t;
     cin >> t;
     while(t--){
-        int n, m;
+        int n,m,sum=0;
         cin >> n >> m;
-        vector<int> a(n);
+        vector<int> a(m+1,0);
         for(int i=0;i<n;i++){
-            cin >> a[i];
+            int x;
+            cin >> x;
+            a[x]++;
+            sum+=x;
         }
-        for(int x=0;x<m;x++){
-            vector<int> d=solve(a,m);
-            a=d;
+        vector<int> s(m+2,0);
+        for(int j=m;j>0;j--){
+            s[j]=s[j+1]+a[j];
         }
-        cout << "\n";
+        for(int k=1;k<=m;k++){
+            int ans=0;
+            if(k>29||(1<<k)>=m) ans=sum;
+            else{
+                for(int x=1;x<=m/(1<<k)+3;x++){
+                    int now=0;
+                    for(int j=1;j<(1<<k) && x*j<=m;j++) now+=s[x*j];
+                    if(x*(1<<k)<=m) now+=a[x*(1<<k)];
+                    ans=max(ans,now);
+                }
+            }
+            cout << ans << " \n"[k==m];
+        }
     }
     return 0;
 }
